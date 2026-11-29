@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Spesifikasi Laptop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --paper: #e4e3df;
+        --paper-soft: #f6f5f2;
+        --ink: #0d0d0d;
+        --mid: #6a6964;
+        --line: #c9c8c3;
+        --plate: #d3d2ce;
+        --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+        --header-h: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        font-family: var(--font);
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* Semua tujuan klik berhenti tepat di bawah header yang menempel */
+    [id] { scroll-margin-top: var(--header-h); }
+
+    /* ---------- Header ---------- */
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--paper);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 22px clamp(16px, 3vw, 40px);
+        font-size: 11px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+    .site-header nav { display: flex; gap: 28px; }
+    .site-header nav:last-child { justify-content: flex-end; }
+    .site-header a { text-decoration: none; }
+    .site-header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .brand {
+        font-size: clamp(22px, 3vw, 34px);
+        font-weight: 500;
+        letter-spacing: .12em;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+        position: relative;
+        padding: clamp(28px, 5vw, 64px) clamp(16px, 3vw, 40px) 0;
+        overflow: hidden;
+    }
+    .hero-tag {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        line-height: 2;
+        max-width: 14ch;
+    }
+    .hero-tag::after {
+        content: "";
+        display: block;
+        width: 28px;
+        height: 1px;
+        background: var(--ink);
+        margin-top: 8px;
+    }
+    .hero-word {
+        margin: clamp(-4px, -1vw, 0px) 0 0;
+        font-size: clamp(48px, 17vw, 250px);
+        font-weight: 600;
+        line-height: .8;
+        letter-spacing: -.045em;
+        text-align: center;
+        white-space: nowrap;
+        user-select: none;
+        margin-inline: -.03em;
+    }
+    /* ---------- Gambar berputar sambil jalan ke kanan ---------- */
+    .hero-stage {
+        position: relative;
+        container-type: inline-size;  /* supaya jarak gerak ikut lebar judul (cqw) */
+    }
+    .hero-word { position: relative; z-index: 1; }  /* judul di lapisan tengah */
+
+    .orbit {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+        animation:
+            drift 8s linear infinite,            /* jalan ke kanan, lalu ulang */
+            orbit-z 2.4s step-end infinite;      /* depan/belakang judul tiap putaran */
+    }
+    .wobble {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        animation: wob-x 1.2s ease-in-out infinite alternate;   /* ayunan kiri-kanan kecil */
+    }
+    .orbit img {
+        position: absolute;
+        width: clamp(90px, 22cqw, 300px);
+        height: auto;
+        left: 0;
+        top: 0;
+        transform: translate(-50%, -50%);
+        filter: drop-shadow(0 18px 24px rgba(0,0,0,.25));
+        animation: wob-y 1.2s ease-in-out -0.6s infinite alternate;  /* naik-turun, fase digeser */
+    }
+
+    /* jalan dari kiri judul ke kanan judul, fade di ujung biar mulus pas ulang */
+    @keyframes drift {
+        0%   { translate: -42cqw 0; opacity: 0; }
+        8%   { opacity: 1; }
+        92%  { opacity: 1; }
+        100% { translate: 42cqw 0;  opacity: 0; }
+    }
+    @keyframes wob-x { from { translate: -7cqw 0; } to { translate: 7cqw 0; } }
+    @keyframes wob-y { from { translate: 0 -7cqw; } to { translate: 0 7cqw; } }
+    /* setengah putaran di depan judul, setengah di belakang */
+    @keyframes orbit-z { 0% { z-index: 2; } 50% { z-index: 0; } 100% { z-index: 0; } }
+
+    .hero-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: clamp(20px, 3vw, 36px) 0;
+    }
+    .hero-foot .stamp {
+        font-size: 11px;
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        line-height: 2;
+        text-align: right;
+    }
+    .hero-foot .stamp::after {
+        content: "";
+        display: block;
+        width: 28px;
+        height: 1px;
+        background: var(--ink);
+        margin: 6px 0 0 auto;
+    }
+
+    /* ---------- Link ---------- */
+    .link {
+        font: 500 11px/1 var(--font);
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-bottom: 1px solid var(--ink);
+        padding-bottom: 4px;
+    }
+
+    /* ---------- Pita kategori (klik lalu slide ke produk) ---------- */
+    .cats {
+        background: var(--ink);
+        color: #fff;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1px;
+    }
+    .cat {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 22px clamp(16px, 3vw, 40px);
+        text-decoration: none;
+        background: var(--ink);
+        transition: background .25s;
+    }
+    .cat:hover, .cat:focus-visible { background: #1d1d1c; }
+    .cat:focus-visible { outline-color: #fff; outline-offset: -3px; }
+    .cat .thumb {
+        flex: none;
+        width: 64px;
+        height: 76px;
+        display: grid;
+        place-items: center;
+        background: var(--plate);
+    }
+    .cat .thumb img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        padding: 6px;
+        filter: grayscale(1);
+    }
+    .cat strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+    .cat .go {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 11px;
+        letter-spacing: .1em;
+        border-bottom: 1px solid #fff;
+        padding-bottom: 3px;
+        transition: transform .25s;
+    }
+    .cat:hover .go { transform: translateX(6px); }
+
+    /* ---------- Bagian produk (gelap) ---------- */
+    .stage {
+        background: var(--ink);
+        color: #fff;
+        padding: clamp(28px, 5vw, 64px) clamp(16px, 3vw, 40px);
+    }
+    .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 24px;
+    }
+    .section-head h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+
+    /* ---------- Tabel produk ---------- */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        background: var(--paper-soft);
+        color: var(--ink);
+    }
+    th, td {
+        padding: 20px 28px;
+        text-align: left;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--line);
+    }
+    tr:last-child > td { border-bottom: 0; }
+
+    .img-col {
+        width: 42%;
+        padding: 0;
+        text-align: center;
+        vertical-align: middle;
+        background:
+            radial-gradient(ellipse at 50% 85%, rgba(0,0,0,.16), transparent 55%),
+            linear-gradient(180deg, #dcdbd7 0%, var(--plate) 100%);
+        border-bottom: 0;
+        min-height: 320px;
+    }
+    /* Agar area gambar bisa diklik secara rapi */
+    .img-col a {
+        display: block;
+        text-decoration: none;
+    }
+    .img-col img {
+        display: block;
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        margin: 0 auto;
+        padding: 40px 24px;
+        filter: grayscale(1) contrast(1.05);
+        transition: filter .4s, transform .4s;
+    }
+    /* Efek gambar sedikit membesar saat diarahkan (tanda bisa di klik) */
+    table:hover .img-col img { filter: grayscale(0) contrast(1); transform: scale(1.03); }
+
+    .label-col {
+        width: 140px;
+        background: transparent;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        color: var(--mid);
+        vertical-align: top;
+        padding-top: 26px;
+    }
+
+    .name {
+        font-size: clamp(22px, 3vw, 34px);
+        font-weight: 600;
+        letter-spacing: -.02em;
+        line-height: 1.1;
+    }
+    .price {
+        font-size: clamp(20px, 2.4vw, 28px);
+        font-weight: 500;
+        letter-spacing: -.01em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    table + table { margin-top: 24px; }
+
+    ul { margin: 0; padding: 0; list-style: none; }
+    li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+    }
+    li:first-child { padding-top: 0; }
+    li:last-child { border-bottom: 0; padding-bottom: 0; }
+    li b {
+        font-weight: 500;
+        font-size: 10px;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        color: var(--mid);
+        padding-top: 3px;
+    }
+
+    /* ---------- Sorotan ---------- */
+    .highlights {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: clamp(36px, 6vw, 72px) clamp(16px, 3vw, 40px);
+        background: var(--paper);
+    }
+    .highlights div { border-top: 1px solid var(--ink); padding-top: 16px; }
+    .highlights strong {
+        display: block;
+        font-size: clamp(22px, 3vw, 38px);
+        font-weight: 600;
+        letter-spacing: -.03em;
+        line-height: 1.1;
+    }
+    .highlights span {
+        display: block;
+        margin-top: 10px;
+        font-size: 10px;
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        color: var(--mid);
+    }
+
+    /* ---------- Responsif ---------- */
+    @media (max-width: 820px) {
+        :root { --header-h: 64px; }
+        .site-header nav:last-child { display: none; }
+        .site-header { grid-template-columns: 1fr auto; }
+        .highlights { grid-template-columns: 1fr 1fr; }
+
+        table, tbody, tr, td { display: block; width: 100%; }
+        tr { border-bottom: 1px solid var(--line); }
+        .img-col { width: 100%; min-height: 0; }
+        .label-col { padding: 20px 20px 4px; border: 0; width: 100%; }
+        td { padding: 4px 20px 20px; border: 0; }
+    }
+
+    @media (max-width: 480px) {
+        .hero-foot { flex-direction: column; align-items: flex-start; gap: 20px; }
+        .hero-foot .stamp { text-align: left; }
+        .hero-foot .stamp::after { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; scroll-behavior: auto !important; }
+        .orbit, .wobble, .orbit img { animation: none; }
+        .orbit { z-index: 2; }
+    }
+</style>
+</head>
+<body>
+
+    <header class="site-header">
+        <nav aria-label="Halaman">
+            <a href="#ikhtisar">card</a>
+            <a href="#spesifikasi">Spesifikasi</a>
+        </nav>
+        <a class="brand" href="#top">JP.MANYUK co.</a>
+        <nav aria-label="Info">
+            <a href="#harga">Harga</a>
+            <a href="#lainnya">Perangkat lainnya</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="top">
+        <p class="hero-tag">Tenaga besar dalam bodi tipis</p>
+        <div class="hero-stage">
+            <h1 class="hero-word">JP. NYAMUK</h1>
+            <div class="orbit" aria-hidden="true">
+                <div class="wobble">
+                    <img src="h525.png" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="hero-foot">
+            <a class="link" href="#ikhtisar">Kenali lebih dekat</a>
+            <div class="stamp">Asus<br>ROG</div>
+        </div>
+    </section>
+
+    <nav class="cats" aria-label="Kategori produk">
+        <a class="cat" href="#ikhtisar">
+            <span class="thumb"><img src="h525.png" alt=""></span>
+            <span><strong>laptop</strong><span class="go" aria-hidden="true">→</span></span>
+        </a>
+        <a class="cat" href="#lainnya">
+            <span class="thumb"><img src="hp-jukebox-bg-removed-408x490.png" alt=""></span>
+            <span><strong>Ponsel</strong><span class="go" aria-hidden="true">→</span></span>
+        </a>
+        <a class="cat" href="#headphone">
+            <span class="thumb"><img src="headset.png" alt=""></span>
+            <span><strong>Headphone</strong><span class="go" aria-hidden="true">→</span></span>
+        </a>
+        <a class="cat" href="#jam-tangan">
+            <span class="thumb"><img src="MJVH4ref_SR_SE_VW_34FR+watch-case-44-aluminum-starlight-nc-se3_VW_34FR+watch-face-44-aluminum-starlight-se3_VW_34FR_GEO_AU-jukebox-bg-removed-1200x630.png" alt=""></span>
+            <span><strong>Jam tangan pintar</strong><span class="go" aria-hidden="true">→</span></span>
+        </a>
+        <a class="cat" href="#tablet">
+            <span class="thumb"><img src="ipadbg-jukebox-bg-removed-360x360.png" alt=""></span>
+            <span><strong>Tablet</strong><span class="go" aria-hidden="true">→</span></span>
+        </a>
+        <a class="cat" href="#monitor">
+            <span class="thumb"><img src="rog-swift-oled-pg42uq.png" alt=""></span>
+            <span><strong>Monitor</strong><span class="go" aria-hidden="true">→</span></span>
+        </a>
+    </nav>
+
+    <section class="stage" id="ikhtisar">
+        <div class="section-head">
+            <h2>laptop</h2>
+        </div>
+
+        <table>
+            <tr>
+                <td rowspan="3" class="img-col">
+                    <!-- LINK MENUJU HALAMAN VIDEO -->
+                    <a href="page2.html" title="Tonton Video">
+                        <img src="h525.png" alt="Gambar Laptop">
+                    </a>
+                </td>
+                <td class="label-col">Nama</td>
+                <td class="name">Laptop Asus ROG Zephyrus</td>
+            </tr>
+            <tr id="harga">
+                <td class="label-col">Harga</td>
+                <td class="price">Rp 25.000.000</td>
+            </tr>
+            <tr id="spesifikasi">
+                <td class="label-col">Spesifikasi</td>
+                <td>
+                    <ul>
+                        <li><b>Prosesor</b> AMD Ryzen 9</li>
+                        <li><b>RAM</b> 16GB DDR5</li>
+                        <li><b>Penyimpanan</b> 1TB NVMe SSD</li>
+                        <li><b>GPU</b> NVIDIA GeForce RTX 4060</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="highlights" aria-label="Sorotan">
+        <div><strong>Ryzen 9</strong><span>Prosesor</span></div>
+        <div><strong>16GB</strong><span>RAM DDR5</span></div>
+        <div><strong>1TB</strong><span>NVMe SSD</span></div>
+        <div><strong>RTX 4060</strong><span>Kartu grafis</span></div>
+    </section>
+
+    <section class="stage" id="lainnya">
+        <div class="section-head">
+            <h2>Ponsel</h2>
+        </div>
+
+        <table>
+            <tr>
+                <td rowspan="3" class="img-col">
+                    <!-- LINK MENUJU HALAMAN VIDEO -->
+                    <a href="video-ponsel.html" title="Tonton Video">
+                        <img src="hp-jukebox-bg-removed-408x490.png" alt="Gambar Ponsel">
+                    </a>
+                </td>
+                <td class="label-col">Nama</td>
+                <td class="name">Ponsel Nova 12</td>
+            </tr>
+            <tr>
+                <td class="label-col">Harga</td>
+                <td class="price">Rp 12.000.000</td>
+            </tr>
+            <tr>
+                <td class="label-col">Spesifikasi</td>
+                <td>
+                    <ul>
+                        <li><b>Layar</b> 6,7 inci AMOLED 120Hz</li>
+                        <li><b>Chipset</b> Snapdragon 8 Gen 3</li>
+                        <li><b>Memori</b> 12GB RAM, 256GB</li>
+                        <li><b>Baterai</b> 5.000 mAh</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="highlights" aria-label="Sorotan Ponsel">
+        <div><strong>6,7"</strong><span>Layar AMOLED</span></div>
+        <div><strong>8 Gen 3</strong><span>Chipset</span></div>
+        <div><strong>12GB</strong><span>RAM</span></div>
+        <div><strong>5.000 mAh</strong><span>Baterai</span></div>
+    </section>
+
+    <section class="stage" id="headphone">
+        <div class="section-head">
+            <h2>Headphone</h2>
+        </div>
+
+        <table>
+            <tr>
+                <td rowspan="3" class="img-col">
+                    <!-- LINK MENUJU HALAMAN VIDEO -->
+                    <a href="video-headphone.html" title="Tonton Video">
+                        <img src="headset.png" alt="Gambar Headphone">
+                    </a>
+                </td>
+                <td class="label-col">Nama</td>
+                <td class="name">TUFF GAMING H1</td>
+            </tr>
+            <tr>
+                <td class="label-col">Harga</td>
+                <td class="price">Rp 4.500.000</td>
+            </tr>
+            <tr>
+                <td class="label-col">Spesifikasi</td>
+                <td>
+                    <ul>
+                        <li><b>Tipe</b> Over-ear nirkabel</li>
+                        <li><b>Peredam bising</b> Aktif (ANC)</li>
+                        <li><b>Baterai</b> Hingga 30 jam</li>
+                        <li><b>Koneksi</b> Bluetooth 5.3</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="highlights" aria-label="Sorotan Headphone">
+        <div><strong>ANC</strong><span>Peredam bising aktif</span></div>
+        <div><strong>30 jam</strong><span>Baterai</span></div>
+        <div><strong>BT 5.3</strong><span>Koneksi</span></div>
+        <div><strong>Over-ear</strong><span>Tipe</span></div>
+    </section>
+
+    <section class="stage" id="jam-tangan">
+        <div class="section-head">
+            <h2>Jam tangan pintar</h2>
+        </div>
+
+        <table>
+            <tr>
+                <td rowspan="3" class="img-col">
+                    <!-- LINK MENUJU HALAMAN VIDEO -->
+                    <a href="video-jam.html" title="Tonton Video">
+                        <img src="MJVH4ref_SR_SE_VW_34FR+watch-case-44-aluminum-starlight-nc-se3_VW_34FR+watch-face-44-aluminum-starlight-se3_VW_34FR_GEO_AU-jukebox-bg-removed-1200x630.png" alt="Gambar Jam Tangan Pintar">
+                    </a>
+                </td>
+                <td class="label-col">Nama</td>
+                <td class="name">apple watch</td>
+            </tr>
+            <tr>
+                <td class="label-col">Harga</td>
+                <td class="price">Rp 3.800.000</td>
+            </tr>
+            <tr>
+                <td class="label-col">Spesifikasi</td>
+                <td>
+                    <ul>
+                        <li><b>Layar</b> 1,4 inci AMOLED</li>
+                        <li><b>Sensor</b> Detak jantung, SpO2, GPS</li>
+                        <li><b>Baterai</b> Hingga 7 hari</li>
+                        <li><b>Ketahanan</b> Tahan air 5 ATM</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="highlights" aria-label="Sorotan Jam tangan pintar">
+        <div><strong>1,4"</strong><span>Layar AMOLED</span></div>
+        <div><strong>7 hari</strong><span>Baterai</span></div>
+        <div><strong>5 ATM</strong><span>Tahan air</span></div>
+        <div><strong>GPS</strong><span>Sensor lokasi</span></div>
+    </section>
+
+    <section class="stage" id="tablet">
+        <div class="section-head">
+            <h2>Tablet</h2>
+        </div>
+
+        <table>
+            <tr>
+                <td rowspan="3" class="img-col">
+                    <!-- LINK MENUJU HALAMAN VIDEO -->
+                    <a href="video-tablet.html" title="Tonton Video">
+                        <img src="ipadbg-jukebox-bg-removed-360x360.png" alt="Gambar Tablet">
+                    </a>
+                </td>
+                <td class="label-col">Nama</td>
+                <td class="name">Ipad</td>
+            </tr>
+            <tr>
+                <td class="label-col">Harga</td>
+                <td class="price">Rp 9.500.000</td>
+            </tr>
+            <tr>
+                <td class="label-col">Spesifikasi</td>
+                <td>
+                    <ul>
+                        <li><b>Layar</b> 11 inci LCD 120Hz</li>
+                        <li><b>Chipset</b> Octa-core 3,0 GHz</li>
+                        <li><b>Memori</b> 8GB RAM, 256GB</li>
+                        <li><b>Baterai</b> 8.000 mAh</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="highlights" aria-label="Sorotan Tablet">
+        <div><strong>11"</strong><span>Layar LCD</span></div>
+        <div><strong>120Hz</strong><span>Refresh rate</span></div>
+        <div><strong>8GB</strong><span>RAM</span></div>
+        <div><strong>8.000 mAh</strong><span>Baterai</span></div>
+    </section>
+
+    <section class="stage" id="monitor">
+        <div class="section-head">
+            <h2>Monitor</h2>
+        </div>
+
+        <table>
+            <tr>
+                <td rowspan="3" class="img-col">
+                    <!-- LINK MENUJU HALAMAN VIDEO -->
+                    <a href="video-monitor.html" title="Tonton Video">
+                        <img src="rog-swift-oled-pg42uq.png" alt="Gambar Monitor">
+                    </a>
+                </td>
+                <td class="label-col">Nama</td>
+                <td class="name">rog swift oled</td>
+            </tr>
+            <tr>
+                <td class="label-col">Harga</td>
+                <td class="price">Rp 6.200.000</td>
+            </tr>
+            <tr>
+                <td class="label-col">Spesifikasi</td>
+                <td>
+                    <ul>
+                        <li><b>Ukuran</b> 27 inci QHD (2560x1440)</li>
+                        <li><b>Panel</b> IPS, 165Hz</li>
+                        <li><b>Respons</b> 1 ms (GtG)</li>
+                        <li><b>Port</b> HDMI 2.1, DisplayPort 1.4</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="highlights" aria-label="Sorotan Monitor">
+        <div><strong>27"</strong><span>Ukuran layar</span></div>
+        <div><strong>QHD</strong><span>2560 x 1440</span></div>
+        <div><strong>165Hz</strong><span>Refresh rate</span></div>
+        <div><strong>1 ms</strong><span>Waktu respons</span></div>
+    </section>
+
+</body>
+</html>
